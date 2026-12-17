@@ -10,6 +10,8 @@
 
 - minSdk 24 (Android 7) pour les vieux téléphones, modifiable
 - Pas de gradlew : Gradle installé par la CI (aucun binaire dans le repo)
+- Signature : une seule clé, créée par scripts/creer-cle.ps1, stockée dans les secrets GitHub (HIRA_KEYSTORE_B64, HIRA_KEYSTORE_PASSWORD) avec sauvegarde locale hors du repo. Ne jamais la regénérer : les mises à jour casseraient
+- Build : release signé (assembleRelease), publié dans la release « latest »
 
 ## À trancher (une seule option recommandée au moment venu)
 - Base temps réel (étape 7) : Realtime Database ou Firestore, vérifier les quotas gratuits

@@ -23,14 +23,32 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Preparer la cle de signature
+        env:
+          KS_B64: ${{ secrets.HIRA_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.HIRA_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "::error::Secrets HIRA_KEYSTORE_B64 et HIRA_KEYSTORE_PASSWORD manquants. Lancer scripts/creer-cle.ps1"
+            exit 1
+          fi
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/hira.jks"
+          echo "HIRA_KEYSTORE_FILE=$RUNNER_TEMP/hira.jks" >> "$GITHUB_ENV"
+          echo "HIRA_KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
+
+      - name: Build release APK signe
+        run: gradle assembleRelease --no-daemon
+
+      - name: Verifier la signature
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk Hira.apk
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs Hira.apk | grep -i "SHA-256" || true
 
       - name: Publier l'APK (release "latest")
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Hira.apk
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest Hira.apk \
             --title "Hira - build ${{ github.run_number }}" \

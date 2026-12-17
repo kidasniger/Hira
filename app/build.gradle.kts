@@ -4,6 +4,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Clé de signature fixe : fournie par la CI via des variables d'environnement (secrets GitHub)
+val keystorePath: String? = System.getenv("HIRA_KEYSTORE_FILE")
+
 android {
     namespace = "com.hira.kidas"
     compileSdk = 35
@@ -16,9 +19,25 @@ android {
         versionName = "0.1.0"
     }
 
+    signingConfigs {
+        if (keystorePath != null) {
+            create("hira") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("HIRA_KEYSTORE_PASSWORD")
+                keyAlias = "hira"
+                keyPassword = System.getenv("HIRA_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = if (keystorePath != null) {
+                signingConfigs.getByName("hira")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 
