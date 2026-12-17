@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hira — Maquette Android</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;background:#E8ECF3;color:#262A31;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:1560px;margin:0 auto;padding:40px 26px 72px}
+/* ——— Planche document ——— */
+.doc-head{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+.doc-head h1{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.doc-head p{color:#5B6470;font-size:14px}
+.doc-head .badge{margin-left:auto;background:#fff;border:1px solid #DDE2EB;border-radius:999px;padding:6px 14px;font-size:12.5px;color:#3E4753}
+section{margin-top:54px}
+h2{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5B6470}
+.sub-note{font-size:13.5px;color:#6B7480;margin:5px 0 20px}
+/* logo */
+.cards{display:flex;gap:18px;flex-wrap:wrap}
+.card{background:#fff;border:1px solid #E2E6EE;border-radius:16px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:196px;box-shadow:0 1px 2px rgba(23,32,54,.04)}
+.card figcaption{font-size:13px;color:#4A5260;text-align:center}
+.tile{width:112px;height:112px;border-radius:26px;background:#1F4FE0;display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px rgba(31,79,224,.22)}
+.tile.night{background:#1A1F29;box-shadow:none}
+.tile.pale{background:#F1F3F8;color:#1F4FE0;box-shadow:none}
+.bird{width:66px;height:66px;display:block}
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:18px}
+.swatch{border-radius:14px;border:1px solid #E2E6EE;overflow:hidden;background:#fff}
+.chip{height:80px}
+.swatch .lab{padding:11px 14px}
+.lab b{display:block;font-size:13.5px;font-weight:600}
+.lab span{font-size:12px;color:#6B7480}
+/* typographie */
+.typo{background:#fff;border:1px solid #E2E6EE;border-radius:16px;padding:6px 26px;max-width:720px}
+.trow{display:flex;align-items:baseline;gap:22px;padding:19px 0;border-bottom:1px solid #EEF1F6;flex-wrap:wrap}
+.trow:last-child{border:0}
+.trow .demo-t{font-size:20px;font-weight:600}
+.trow .demo-b{font-size:15px}
+.trow .demo-s{font-size:12px;font-weight:500;color:#6B7480}
+.trow code{font-size:12px;color:#6B7480;margin-left:auto}
+/* icônes */
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:10px;background:#fff;border:1px solid #E2E6EE;border-radius:16px;padding:20px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 6px;border-radius:12px}
+.cell:hover{background:#F4F6FA}
+.cell .ic{width:24px;height:24px;color:#2A2F38}
+.cell span{font-size:11.5px;color:#5B6470;text-align:center;line-height:1.25}
+/* écrans */
+.rail{display:flex;gap:26px;overflow-x:auto;padding:6px 2px 22px;scroll-snap-type:x proximity}
+.shot{flex:0 0 auto;scroll-snap-align:start}
+.shot figcaption{font-size:12.5px;color:#5B6470;text-align:center;margin-top:12px;font-weight:500}
+.phone{width:384px;background:#15181E;border-radius:46px;padding:12px;box-shadow:0 18px 40px rgba(18,24,40,.16),0 2px 6px rgba(18,24,40,.1)}
+.screen{width:360px;height:800px;border-radius:35px;overflow:hidden;position:relative;display:flex;flex-direction:column;isolation:isolate;
+ --blue:#1F4FE0;--blue-soft:#E7EDFC;--blue-ic:#1F4FE0;
+ --bg:#F5F7FA;--surface:#FFFFFF;--t1:#262A31;--t2:#7A828E;--line:#E8EBF1;--in:#EFF2F6;--off:#CDD3DC;
+ --av2bg:#E7EDFC;--av2fg:#1F4FE0;--av3bg:#EDF0F4;--av3fg:#4A5260;--av4bg:#262A31;--av4fg:#F5F7FA;
+ --shadow:0 1px 2px rgba(23,32,54,.05);
+ background:var(--bg);color:var(--t1);font-size:var(--fs2,15px)}
+.screen.dark{--blue-soft:#20305A;--blue-ic:#9DB1F5;--bg:#0E1218;--surface:#171C24;--t1:#EEF1F6;--t2:#8E97A4;--line:#242B38;--in:#232B38;--off:#333B49;--av2bg:#20305A;--av2fg:#9DB1F5;--av3bg:#242B38;--av3fg:#B4BECC;--av4bg:#B9C3D2;--av4fg:#0E1218;--shadow:none}
+.screen.splash{background:var(--blue);color:#fff}
+.screen.dark.splash{background:#0E1218}
+/* icônes app */
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block;flex:0 0 auto}
+.ic-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--t1);background:transparent;border:0;cursor:pointer;flex:0 0 auto}
+/* barre d'état */
+.sb{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:12px;font-weight:600;position:relative;flex:0 0 auto}
+.sb-r{display:flex;gap:5px;align-items:center}
+.sb-r svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
+.cam-dot{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#0B0E13;border:1.5px solid #39414F}
+.gest{height:20px;display:grid;place-items:center;flex:0 0 auto}
+.gest i{width:118px;height:4px;border-radius:2px;background:var(--t2);opacity:.4}
+/* barre d'application */
+.appbar{display:flex;align-items:center;padding:6px 8px 6px 4px;flex:0 0 auto}
+.appbar .who{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.appbar .ttl{font-size:15px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar .sub{font-size:12px;color:var(--t2)}
+/* avatars */
+.avatar{display:grid;place-items:center;border-radius:50%;font-weight:600;background:var(--av2bg);color:var(--av2fg);flex:0 0 auto;letter-spacing:.02em;font-size:15px}
+.av1{background:var(--blue);color:#fff}
+.av3{background:var(--av3bg);color:var(--av3fg)}
+.av4{background:var(--av4bg);color:var(--av4fg)}
+.avatar.s{width:38px;height:38px;font-size:12px}
+.avatar.m{width:44px;height:44px;font-size:15px}
+.avatar.xl{width:96px;height:96px;font-size:20px}
+.avatar .ic{width:20px;height:20px}
+/* listes */
+.rows{flex:1;overflow:hidden;padding:2px 8px}
+.row{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:14px}
+.row .tx{flex:1;min-width:0}
+.nm{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv{font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.tm{font-size:12px;color:var(--t2);flex:0 0 auto}
+.badge{min-width:19px;height:19px;border-radius:10px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 6px;flex:0 0 auto}
+.sec-h{font-size:12px;font-weight:600;color:var(--t2);padding:14px 12px 6px}
+/* recherche */
+.search{display:flex;align-items:center;gap:10px;background:var(--in);border-radius:12px;height:44px;padding:0 14px;color:var(--t2);margin:6px 12px 2px;flex:0 0 auto}
+.search .ic{width:19px;height:19px}
+.search span{font-size:15px}
+.search .val{color:var(--t1)}
+.chips{display:flex;gap:8px;padding:10px 12px 6px;flex:0 0 auto}
+.chip2{height:30px;padding:0 14px;border-radius:15px;background:var(--in);color:var(--t2);font-size:12px;font-weight:600;display:grid;place-items:center}
+.chip2.on{background:var(--blue);color:#fff}
+mark{background:none;color:var(--blue-ic);font-weight:700}
+/* barre d'onglets + FAB */
+.tabbar{display:flex;border-top:1px solid var(--line);background:var(--surface);padding:6px 12px 8px;flex:0 0 auto}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--t2);padding-top:4px}
+.tab span{font-size:12px;font-weight:500}
+.tab.on{color:var(--blue)}
+.fab{position:absolute;right:16px;bottom:88px;width:56px;height:56px;border-radius:18px;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(31,79,224,.28);border:0}
+/* messages */
+.chat{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:12px 12px}
+.daychip{align-self:center;font-size:12px;font-weight:600;color:var(--t2);background:var(--in);padding:4px 12px;border-radius:999px;flex:0 0 auto}
+.msg{max-width:78%;padding:9px 13px 7px;border-radius:16px;font-size:15px;line-height:1.42;box-shadow:var(--shadow);flex:0 0 auto}
+.recv{align-self:flex-start;background:var(--in);color:var(--t1);border-bottom-left-radius:6px}
+.sent{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.sender{font-size:12px;font-weight:600;color:var(--blue-ic);margin-bottom:2px}
+.meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;margin-top:3px;opacity:.68}
+.meta .ic{width:14px;height:14px}
+.msg.voice{display:flex;align-items:center;gap:10px;padding:10px 13px 10px 11px}
+.play{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;flex:0 0 auto}
+.recv .play{background:var(--surface);color:var(--blue);box-shadow:var(--shadow)}
+.sent .play{background:rgba(255,255,255,.18);color:#fff}
+.play .ic{width:15px;height:15px;margin-left:2px}
+.wave{display:flex;align-items:center;gap:2.5px;height:24px;flex:1}
+.wave i{width:2.5px;height:10px;border-radius:2px;background:currentColor;opacity:.5}
+.wave i:nth-child(1){height:9px}.wave i:nth-child(2){height:14px}.wave i:nth-child(3){height:7px}.wave i:nth-child(4){height:17px}.wave i:nth-child(5){height:11px}.wave i:nth-child(6){height:20px}.wave i:nth-child(7){height:8px}.wave i:nth-child(8){height:15px}.wave i:nth-child(9){height:12px}.wave i:nth-child(10){height:18px}.wave i:nth-child(11){height:10px}.wave i:nth-child(12){height:16px}.wave i:nth-child(13){height:7px}.wave i:nth-child(14){height:13px}.wave i:nth-child(15){height:9px}.wave i:nth-child(16){height:6px}
+.rad{width:20px;height:20px;border-radius:50%;border:1.75px solid var(--off);flex:0 0 auto}
+.dur{font-size:12px;opacity:.75;flex:0 0 auto}
+.voice .meta{margin:0 0 0 2px;flex:0 0 auto}
+.msg.docmsg{display:flex;align-items:center;gap:12px;padding:10px 13px 10px 11px}
+.dic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto}
+.recv .dic{background:var(--surface);color:var(--blue);box-shadow:var(--shadow)}
+.sent .dic{background:rgba(255,255,255,.18);color:#fff}
+.docmsg .nm{font-weight:600}
+.dsz{font-size:12px;opacity:.72;margin-top:1px}
+.docmsg .meta{flex:0 0 auto;margin:0 0 0 auto}
+.msg.imgmsg{padding:5px}
+.imgmsg .ph{border-radius:12px;overflow:hidden}
+.imgmsg .ph svg{display:block;width:208px;height:140px}
+.imgmsg .meta{padding:3px 8px 2px}
+/* composeur */
+.composer{display:flex;align-items:center;gap:8px;padding:10px 10px 6px;flex:0 0 auto}
+.composer .field{flex:1;height:46px;border-radius:23px;background:var(--in);display:flex;align-items:center;padding:0 16px;color:var(--t2);font-size:15px;min-width:0}
+.composer .typed{color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.send{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(31,79,224,.25);border:0;flex:0 0 auto}
+/* onboarding / auth */
+.onb{flex:1;display:flex;flex-direction:column;align-items:center;padding:30px 32px 24px;text-align:center}
+.onb .art{width:216px;height:216px;border-radius:50%;background:var(--blue-soft);color:var(--blue-ic);display:grid;place-items:center;margin-top:48px}
+.onb .art .ic{width:84px;height:84px}
+.onb h3{font-size:20px;font-weight:600;margin:36px 0 8px}
+.onb .lead{font-size:15px;color:var(--t2)}
+.dots{display:flex;gap:7px;margin-top:auto;padding:14px 0 18px}
+.dots i{width:7px;height:7px;border-radius:4px;background:var(--t2);opacity:.35}
+.dots i.on{background:var(--blue);opacity:1;width:22px}
+.btn{height:52px;border-radius:14px;background:var(--blue);color:#fff;font-size:15px;font-weight:600;display:grid;place-items:center;border:0;width:100%;box-shadow:0 6px 16px rgba(31,79,224,.24);cursor:pointer}
+.link{color:var(--blue);font-size:15px;font-weight:600}
+.onb .skip{padding:16px 0 4px}
+.auth{flex:1;display:flex;flex-direction:column;padding:18px 26px 22px}
+.auth .mark{display:flex;flex-direction:column;align-items:center;gap:12px;margin:40px 0 30px}
+.auth .mark .tile2{width:64px;height:64px;border-radius:16px}
+.tile2{background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(31,79,224,.22)}
+.screen.splash .gest i{background:#fff;opacity:.55}
+.auth .word{font-size:20px;font-weight:600}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:12px;font-weight:600;color:var(--t2);margin:0 0 6px 4px}
+.fld .in{height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);display:flex;align-items:center;padding:0 16px;font-size:15px;color:var(--t1)}
+.fld.focus .in{border-color:var(--blue)}
+.secure{display:flex;align-items:center;gap:6px;color:var(--t2);font-size:12px;justify-content:center;margin-top:auto;padding:14px 0 10px}
+.auth .foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+/* paramètres */
+.srow{display:flex;align-items:center;gap:14px;padding:11px 10px;border-radius:14px}
+.sic{width:40px;height:40px;border-radius:12px;background:var(--blue-soft);color:var(--blue-ic);display:grid;place-items:center;flex:0 0 auto}
+.sic .ic{width:19px;height:19px}
+.srow .st{font-size:15px;font-weight:500}
+.srow .ss{font-size:12px;color:var(--t2);margin-top:1px}
+.chev{color:var(--t2)}
+.chev .ic{width:18px;height:18px}
+.sw{width:46px;height:27px;border-radius:14px;background:var(--off);position:relative;flex:0 0 auto;transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.sw.on{background:var(--blue)}
+.sw.on i{left:22px}
+.hero{display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px 20px 18px;text-align:center;flex:0 0 auto}
+.hero .nm{font-size:20px;font-weight:600}
+.hero .sb2{font-size:12px;color:var(--t2)}
+.acts{display:flex;justify-content:center;gap:12px;padding:2px 0 16px;flex:0 0 auto}
+.act{display:flex;flex-direction:column;align-items:center;gap:7px}
+.act .ab{width:52px;height:52px;border-radius:16px;background:var(--blue-soft);color:var(--blue-ic);display:grid;place-items:center}
+.act span{font-size:12px;font-weight:500;color:var(--t2)}
+.meds{display:flex;gap:8px;padding:2px 16px 14px;flex:0 0 auto}
+.meds .th{width:92px;height:70px;border-radius:12px;overflow:hidden;flex:0 0 auto}
+.meds .th svg{width:100%;height:100%;display:block}
+.store-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--in);margin:8px 14px 6px;flex:0 0 auto}
+.store-bar i{height:100%}
+.store-cap{display:flex;justify-content:space-between;font-size:12px;color:var(--t2);padding:0 14px 8px;flex:0 0 auto}
+/* visionneuse */
+.viewer{flex:1;display:flex;flex-direction:column;position:relative}
+.vtop{display:flex;align-items:center;gap:8px;padding:4px 8px;flex:0 0 auto}
+.vtop .vname{flex:1;text-align:center;font-size:15px;font-weight:500}
+.vbody{flex:1;display:grid;place-items:center;padding:14px;position:relative;overflow:hidden}
+.vbody .ph2{width:100%;border-radius:14px;overflow:hidden}
+.vbody svg{width:100%;height:auto;display:block}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(10,13,18,.55);color:#fff;display:grid;place-items:center}
+.vplay .ic{width:26px;height:26px;margin-left:3px}
+.vbot{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 14px;flex:0 0 auto}
+.vcap{font-size:12px;color:#B9C0CC}
+.vbot .vact{display:flex;gap:4px}
+/* logo splash */
+.sp-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.sp-center .tile3{width:120px;height:120px;border-radius:30px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.screen.dark.splash .tile3{background:#1F4FE0}
+.sp-center .bird{width:76px;height:76px}
+.sp-word{font-size:20px;font-weight:600;letter-spacing:.02em}
+.sp-tag{font-size:12px;opacity:.78}
+@media (max-width:640px){.page{padding:26px 14px 56px}.doc-head .badge{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="doc-head">
+  <div class="tile"><svg class="bird" viewBox="0 0 48 48" aria-hidden="true"><use href="#bird-flap"/></svg></div>
+  <div>
+    <h1>Hira</h1>
+    <p>Maquette Android · messagerie · mode clair &amp; sombre</p>
+  </div>
+  <span class="badge">360 × 800 · 20 écrans + 8 sombres</span>
+</header>
+
+<!-- ——— SVG : logo, icônes, vignettes ——— -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Oiseau : corps + deux ailes, formes géométriques épurées -->
+    <symbol id="bird" viewBox="0 0 48 48">
+      <g fill="currentColor" stroke="none">
+        <path d="M22.4 26.6C17 19.2 11.1 15.6 4.5 16.9c3 5.7 9 10 17 11.4Z"/>
+        <path d="M25.6 26.6C31 19.2 36.9 15.6 43.5 16.9c-3 5.7-9 10-17 11.4Z"/>
+        <path d="M24 19C19.9 22.6 17.8 27.4 17.8 31.6c0 3.7 2.8 6.4 6.2 6.4s6.2-2.7 6.2-6.4C30.2 27.4 28.1 22.6 24 19Z"/>
+      </g>
+    </symbol>
+    <symbol id="bird-flap" viewBox="0 0 48 48">
+      <g fill="currentColor" stroke="none">
+        <path d="M24 19C19.9 22.6 17.8 27.4 17.8 31.6c0 3.7 2.8 6.4 6.2 6.4s6.2-2.7 6.2-6.4C30.2 27.4 28.1 22.6 24 19Z"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="9 23 27; -11 23 27; 9 23 27" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+          <path d="M22.4 26.6C17 19.2 11.1 15.6 4.5 16.9c3 5.7 9 10 17 11.4Z"/>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-9 25 27; 11 25 27; -9 25 27" keyTimes="0;0.5;1" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+          <path d="M25.6 26.6C31 19.2 36.9 15.6 43.5 16.9c-3 5.7-9 10-17 11.4Z"/>
+        </g>
+      </g>
+    </symbol>
+    <!-- vignette « photo » abstraite (palette bleu / gris) -->
+    <symbol id="land" viewBox="0 0 210 142">
+      <rect width="210" height="142" fill="#E4EBF8"/>
+      <circle cx="164" cy="35" r="13" fill="#FFFFFF"/>
+      <path d="M0 98 48 62l48 30 42-26 72 34v42H0Z" fill="#CBD7EE"/>
+      <path d="M0 120l64-32 54 24 46-20 46 20v10H0Z" fill="#B9C8E6"/>
+    </symbol>
+    <symbol id="signal" viewBox="0 0 24 24"><path d="M2 18.5v1.6M6.4 15.8v4.3M10.8 13v7.1M15.2 10.2v9.9"/></symbol>
+    <symbol id="wifi" viewBox="0 0 24 24"><path d="M4 10.3a11.6 11.6 0 0 1 16 0M6.9 13.2a7.4 7.4 0 0 1 10.2 0"/><circle cx="12" cy="16.4" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="battery" viewBox="0 0 24 24"><rect x="1.5" y="8" width="16.5" height="8.5" rx="2"/><path d="M20.6 11v3"/><rect x="3.5" y="10" width="8" height="4.5" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <!-- jeu d'icônes : trait 1.75, grille 24, extrémités arrondies -->
+    <symbol id="i-discussions" viewBox="0 0 24 24"><path d="M20.5 4.5h-17A1.5 1.5 0 0 0 2 6v9a1.5 1.5 0 0 0 1.5 1.5H6v3l4-3h10.5A1.5 1.5 0 0 0 22 15V6a1.5 1.5 0 0 0-1.5-1.5Z"/></symbol>
+    <symbol id="i-contacts" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="12" cy="10" r="2.4"/><path d="M8 16.2c.7-1.7 2.2-2.6 4-2.6s3.3.9 4 2.6"/></symbol>
+    <symbol id="i-appel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.34 1.87.63 2.75a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.88.29 1.81.5 2.75.63A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-parametres" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-recherche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21"/></symbol>
+    <symbol id="i-envoyer" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></symbol>
+    <symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v2.5"/><path d="M8.5 20.5h7"/></symbol>
+    <symbol id="i-piece-jointe" viewBox="0 0 24 24"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><circle cx="8.5" cy="8.8" r="1.7"/><path d="M21 14.8 16 9.8 5.5 20.3"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2.5V7h5"/><path d="M8.5 13h7M8.5 16.5h4.5"/></symbol>
+    <symbol id="i-notification" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 8.5-2.5 8.5h17S18 15 18 8.5"/><path d="M13.7 20.5a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+    <symbol id="i-stockage" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-groupe" viewBox="0 0 24 24"><path d="M16.5 20.5v-1.8a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.8"/><circle cx="9.2" cy="7" r="3.6"/><path d="M21.5 20.5v-1.8a4 4 0 0 0-3-3.8"/><path d="M15.5 3.4a3.6 3.6 0 0 1 0 7"/></symbol>
+    <symbol id="i-retour" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11.5 18.5 5 12l6.5-6.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13"/><path d="M5.5 12h13"/></symbol>
+    <symbol id="i-options" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-coche" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></symbol>
+    <symbol id="i-double-coche" viewBox="0 0 24 24"><path d="M2.5 12.5l4 4L15 7"/><path d="M11 15.5l2.2 2.2L22 8.5"/></symbol>
+    <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.4 2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></symbol>
+    <symbol id="i-lecture" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-partager" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.3 10.8 15.2 7M8.3 13.2l6.9 4"/></symbol>
+  </defs>
+</svg>
+
+<section id="logo">
+  <h2>Logo</h2>
+  <p class="sub-note">Oiseau en vol — corps et deux ailes, formes géométriques épurées. Bleu royal #1F4FE0.</p>
+  <div class="cards">
+    <figure class="card">
+      <div class="tile"><svg class="bird" viewBox="0 0 48 48"><use href="#bird"/></svg></div>
+      <figcaption>Icône de l'application</figcaption>
+    </figure>
+    <figure class="card">
+      <div class="tile"><svg class="bird" viewBox="0 0 48 48"><use href="#bird-flap"/></svg></div>
+      <figcaption>Version animée<br>battement d'ailes doux</figcaption>
+    </figure>
+    <figure class="card">
+      <div class="tile night"><svg class="bird" viewBox="0 0 48 48" style="color:#fff"><use href="#bird"/></svg></div>
+      <figcaption>Monochrome blanc<br>fonds sombres</figcaption>
+    </figure>
+    <figure class="card">
+      <div class="tile pale"><svg class="bird" viewBox="0 0 48 48"><use href="#bird"/></svg></div>
+      <figcaption>Monochrome bleu<br>fonds clairs</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="palette">
+  <h2>Palette</h2>
+  <p class="sub-note">Bleu royal en couleur principale, blanc, gris très clair pour les fonds, anthracite pour le texte.</p>
+  <div class="pal">
+    <div class="swatch"><div class="chip" style="background:#1F4FE0"></div><div class="lab"><b>Bleu royal</b><span>#1F4FE0 · principal</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#FFFFFF"></div><div class="lab"><b>Blanc</b><span>#FFFFFF · surfaces</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#F5F7FA"></div><div class="lab"><b>Gris très clair</b><span>#F5F7FA · fonds</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#262A31"></div><div class="lab"><b>Gris anthracite</b><span>#262A31 · texte</span></div></div>
+  </div>
+  <p class="sub-note" style="margin:18px 0 20px">Mode sombre</p>
+  <div class="pal">
+    <div class="swatch"><div class="chip" style="background:#0E1218"></div><div class="lab"><b>Fond</b><span>#0E1218</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#171C24"></div><div class="lab"><b>Surface</b><span>#171C24</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#232B38"></div><div class="lab"><b>Bulles reçues</b><span>#232B38</span></div></div>
+    <div class="swatch"><div class="chip" style="background:#1F4FE0"></div><div class="lab"><b>Bleu royal</b><span>#1F4FE0 · inchangé</span></div></div>
+  </div>
+</section>
+
+<section id="typo">
+  <h2>Typographie</h2>
+  <p class="sub-note">Une seule famille sans-serif moderne (Inter ou équivalent système), trois tailles.</p>
+  <div class="typo">
+    <div class="trow"><span class="demo-t">Camille Laurent</span><code>Titre · 20 px · semibold</code></div>
+    <div class="trow"><span class="demo-b">On se voit ce soir ?</span><code>Corps · 15 px · regular</code></div>
+    <div class="trow"><span class="demo-s">09:14 · envoyé</span><code>Légende · 12 px · medium</code></div>
+  </div>
+</section>
+
+<section id="icones">
+  <h2>Icônes</h2>
+  <p class="sub-note">Trait 1,75 px · grille 24 × 24 · extrémités arrondies · style linéaire.</p>
+  <div class="icon-grid">
+    <div class="cell"><svg class="ic"><use href="#i-discussions"/></svg><span>Discussions</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-contacts"/></svg><span>Contacts</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-appel"/></svg><span>Appel</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-parametres"/></svg><span>Paramètres</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-recherche"/></svg><span>Recherche</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-envoyer"/></svg><span>Envoyer</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-micro"/></svg><span>Micro</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-piece-jointe"/></svg><span>Pièce jointe</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-camera"/></svg><span>Caméra</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-image"/></svg><span>Image</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-document"/></svg><span>Document</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-notification"/></svg><span>Notification</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-cadenas"/></svg><span>Cadenas</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-stockage"/></svg><span>Stockage</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-profil"/></svg><span>Profil</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-groupe"/></svg><span>Groupe</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-retour"/></svg><span>Retour</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-plus"/></svg><span>Plus</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-options"/></svg><span>Plus d'options</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-coche"/></svg><span>Coche simple</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-double-coche"/></svg><span>Double coche</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-horloge"/></svg><span>Horloge</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-chevron"/></svg><span>Chevron</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-lecture"/></svg><span>Lecture</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-fermer"/></svg><span>Fermer</span></div>
+    <div class="cell"><svg class="ic"><use href="#i-partager"/></svg><span>Partager</span></div>
+  </div>
+</section>
+
+<section id="ecrans-clair">
+  <h2>Écrans · mode clair</h2>
+  <p class="sub-note">Vingt écrans, 360 × 800. Faire défiler horizontalement.</p>
+  <div class="rail">
+
+  <figure class="shot">
+    <div class="phone"><div class="screen splash">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <div class="sp-center">
+        <div class="tile3"><svg class="bird" viewBox="0 0 48 48"><use href="#bird-flap"/></svg></div>
+        <p class="sp-word">Hira</p>
+        <p class="sp-tag">Messagerie simple et sûre</p>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>01 · Splash</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <div class="onb">
+        <div class="art"><svg class="ic"><use href="#i-discussions"/></svg></div>
+        <h3>Simple</h3>
+        <p class="lead">Des messages clairs, rien de plus.</p>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <button class="btn">Continuer</button>
+        <div class="skip"><a class="link">Passer</a></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>02 · Onboarding</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <div class="auth">
+        <div class="mark"><div class="tile2"><svg class="bird" style="width:40px;height:40px" viewBox="0 0 48 48"><use href="#bird"/></svg></div><p class="word">Hira</p></div>
+        <div class="fld focus"><label>E-mail ou numéro</label><div class="in">alex.moreau@exemple.fr</div></div>
+        <div class="fld"><label>Mot de passe</label><div class="in">••••••••••</div></div>
+        <button class="btn">Se connecter</button>
+        <p class="secure" style="margin-top:auto"><svg class="ic"><use href="#i-cadenas"/></svg>Chiffré de bout en bout</p>
+        <div class="foot"><a class="link">Mot de passe oublié ?</a><p class="secure" style="margin:0"><span>Pas de compte ?</span>&nbsp;<a class="link">S'inscrire</a></p></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>03 · Connexion</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <div class="auth">
+        <div class="mark"><div class="tile2"><svg class="bird" style="width:40px;height:40px" viewBox="0 0 48 48"><use href="#bird"/></svg></div><p class="word">Créer un compte</p></div>
+        <div class="fld focus"><label>Nom complet</label><div class="in">Alex Moreau</div></div>
+        <div class="fld"><label>E-mail ou numéro</label><div class="in" style="color:var(--t2)">nom@exemple.fr</div></div>
+        <div class="fld"><label>Mot de passe</label><div class="in" style="color:var(--t2)">8 caractères minimum</div></div>
+        <button class="btn">Créer un compte</button>
+        <p class="secure" style="margin-top:auto"><svg class="ic"><use href="#i-cadenas"/></svg>Chiffré de bout en bout</p>
+        <div class="foot"><p class="secure" style="margin:0"><span>Déjà inscrit ?</span>&nbsp;<a class="link">Se connecter</a></p></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>04 · Inscription</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Mot de passe oublié</p></header>
+      <div class="onb" style="padding-top:10px">
+        <div class="art" style="width:96px;height:96px;margin-top:26px"><svg class="ic" style="width:38px;height:38px"><use href="#i-cadenas"/></svg></div>
+        <h3 style="margin:30px 0 8px">Mot de passe oublié</h3>
+        <p class="lead">Un lien de réinitialisation sera envoyé.</p>
+        <div class="dots" style="margin-top:auto;padding:0"></div>
+        <div class="fld" style="align-self:stretch"><label>E-mail</label><div class="in">alex.moreau@exemple.fr</div></div>
+        <button class="btn">Envoyer le lien</button>
+        <div class="skip"><a class="link">Retour à la connexion</a></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>05 · Mot de passe oublié</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar" style="padding-left:12px"><p class="ttl" style="font-size:20px;font-weight:600">Hira</p><div style="flex:1"></div><button class="ic-btn"><svg class="ic"><use href="#i-recherche"/></svg></button><button class="ic-btn"><svg class="ic"><use href="#i-options"/></svg></button></header>
+      <div class="search"><svg class="ic"><use href="#i-recherche"/></svg><span>Rechercher</span></div>
+      <div class="rows">
+        <div class="row"><span class="avatar m">CL</span><div class="tx"><p class="nm">Camille Laurent</p><p class="pv">On se voit ce soir ?</p></div><span class="badge">2</span><span class="tm">18:42</span></div>
+        <div class="row"><span class="avatar m av1"><svg class="ic"><use href="#i-groupe"/></svg></span><div class="tx"><p class="nm">Famille</p><p class="pv">Maman : Dimanche midi à la maison ?</p></div><span class="tm">12:30</span></div>
+        <div class="row"><span class="avatar m av3">LP</span><div class="tx"><p class="nm">Lucas Petit</p><p class="pv">Le fichier est envoyé</p></div><svg class="ic" style="width:15px;height:15px;color:var(--t2)"><use href="#i-double-coche"/></svg><span class="tm">hier</span></div>
+        <div class="row"><span class="avatar m av4">NH</span><div class="tx"><p class="nm">Nadia Haddad</p><p class="pv">Merci beaucoup !</p></div><span class="tm">lundi</span></div>
+        <div class="row"><span class="avatar m">MD</span><div class="tx"><p class="nm">Marc Dupont</p><p class="pv">OK pour 14 h</p></div><span class="tm">lundi</span></div>
+        <div class="row"><span class="avatar m av3">SC</span><div class="tx"><p class="nm">Sofia Costa</p><p class="pv">Bonne idée</p></div><span class="tm">12/11</span></div>
+        <div class="row"><span class="avatar m av4">YB</span><div class="tx"><p class="nm">Yanis Ben Ali</p><p class="pv">À demain</p></div><span class="tm">12/11</span></div>
+      </div>
+      <button class="fab"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <nav class="tabbar">
+        <div class="tab on"><svg class="ic"><use href="#i-discussions"/></svg><span>Discussions</span></div>
+        <div class="tab"><svg class="ic"><use href="#i-contacts"/></svg><span>Contacts</span></div>
+        <div class="tab"><svg class="ic"><use href="#i-appel"/></svg><span>Appels</span></div>
+      </nav>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>06 · Liste des discussions</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar">
+        <button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button>
+        <div class="who"><span class="avatar s">CL</span><div><p class="ttl">Camille Laurent</p><p class="sub">en ligne</p></div></div>
+        <button class="ic-btn"><svg class="ic"><use href="#i-appel"/></svg></button>
+        <button class="ic-btn"><svg class="ic"><use href="#i-options"/></svg></button>
+      </header>
+      <div class="chat">
+        <div class="daychip">Aujourd'hui</div>
+        <div class="msg recv"><p>Salut Alex ! Tu vas bien ?</p><span class="meta">09:12</span></div>
+        <div class="msg sent"><p>Très bien, et toi ?</p><span class="meta">09:13<svg class="ic"><use href="#i-double-coche"/></svg></span></div>
+        <div class="msg recv"><p>On se voit ce soir ?</p><span class="meta">09:14</span></div>
+        <div class="msg sent"><p>Oui, vers 19 h au café ?</p><span class="meta">09:15<svg class="ic"><use href="#i-double-coche"/></svg></span></div>
+        <div class="msg recv"><p>Parfait !</p><span class="meta">09:16</span></div>
+        <div class="msg sent"><p>J'arrive un peu avant.</p><span class="meta">09:16<svg class="ic"><use href="#i-double-coche"/></svg></span></div>
+      </div>
+      <div class="composer">
+        <button class="ic-btn"><svg class="ic"><use href="#i-piece-jointe"/></svg></button>
+        <div class="field"><span>Message</span></div>
+        <button class="ic-btn"><svg class="ic"><use href="#i-micro"/></svg></button>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>07 · Chat privé</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar">
+        <button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button>
+        <div class="who"><span class="avatar s av3">LP</span><div><p class="ttl">Lucas Petit</p><p class="sub">vu à 11 h 12</p></div></div>
+        <button class="ic-btn"><svg class="ic"><use href="#i-appel"/></svg></button>
+        <button class="ic-btn"><svg class="ic"><use href="#i-options"/></svg></button>
+      </header>
+      <div class="chat">
+        <div class="daychip">Aujourd'hui</div>
+        <div class="msg recv imgmsg"><div class="ph"><svg viewBox="0 0 210 142"><use href="#land"/></svg></div><span class="meta">11:02</span></div>
+        <div class="msg recv docmsg">
+          <span class="dic"><svg class="ic"><use href="#i-document"/></svg></span>
+          <div class="tx"><p class="nm">Rapport.pdf</p><p class="dsz">1,2 Mo · PDF</p></div>
+          <span class="meta">11:03</span>
+        </div>
+        <div class="msg sent voice">
+          <button class="play"><svg class="ic"><use href="#i-lecture"/></svg></button>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="dur">0:34</span>
+          <span class="meta"><svg class="ic"><use href="#i-double-coche"/></svg></span>
+        </div>
+        <div class="msg recv voice">
+          <button class="play"><svg class="ic"><use href="#i-lecture"/></svg></button>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="dur">0:12</span>
+        </div>
+        <div class="msg sent"><p>Bien reçu, merci !</p><span class="meta">11:13<svg class="ic"><use href="#i-double-coche"/></svg></span></div>
+      </div>
+      <div class="composer">
+        <button class="ic-btn"><svg class="ic"><use href="#i-camera"/></svg></button>
+        <div class="field"><span>Message</span></div>
+        <button class="send"><svg class="ic"><use href="#i-envoyer"/></svg></button>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>08 · Chat · vocal, image, document</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Nouvelle discussion</p></header>
+      <div class="search"><svg class="ic"><use href="#i-recherche"/></svg><span>Rechercher un contact</span></div>
+      <div class="rows">
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-groupe"/></svg></span><div class="tx"><p class="st">Nouveau groupe</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <p class="sec-h">Contacts</p>
+        <div class="row"><span class="avatar m">CL</span><div class="tx"><p class="nm">Camille Laurent</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="row"><span class="avatar m av3">LP</span><div class="tx"><p class="nm">Lucas Petit</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="row"><span class="avatar m av4">NH</span><div class="tx"><p class="nm">Nadia Haddad</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="row"><span class="avatar m">MD</span><div class="tx"><p class="nm">Marc Dupont</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="row"><span class="avatar m av3">SC</span><div class="tx"><p class="nm">Sofia Costa</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="row"><span class="avatar m av4">YB</span><div class="tx"><p class="nm">Yanis Ben Ali</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>09 · Nouvelle discussion</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Nouveau groupe</p></header>
+      <div class="rows">
+        <div class="hero" style="padding:10px 20px 14px">
+          <span class="avatar xl av1"><svg class="ic"><use href="#i-groupe"/></svg></span>
+          <div class="fld" style="align-self:stretch;margin:0"><label>Nom du groupe</label><div class="in" style="text-align:center">Famille</div></div>
+        </div>
+        <p class="sec-h">Membres · 3</p>
+        <div class="row"><span class="avatar m">MM</span><div class="tx"><p class="nm">Marie Moreau</p></div><svg class="ic" style="color:var(--blue)"><use href="#i-coche"/></svg></div>
+        <div class="row"><span class="avatar m av3">LP</span><div class="tx"><p class="nm">Lucas Petit</p></div><svg class="ic" style="color:var(--blue)"><use href="#i-coche"/></svg></div>
+        <div class="row"><span class="avatar m av4">LM</span><div class="tx"><p class="nm">Léa Moreau</p></div><svg class="ic" style="color:var(--blue)"><use href="#i-coche"/></svg></div>
+        <div class="row"><span class="avatar m">CL</span><div class="tx"><p class="nm">Camille Laurent</p></div><span class="rad"></span></div>
+        <div class="row"><span class="avatar m av3">SC</span><div class="tx"><p class="nm">Sofia Costa</p></div><span class="rad"></span></div>
+      </div>
+      <div style="padding:6px 16px 8px"><button class="btn">Créer le groupe</button></div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>10 · Création de groupe</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar">
+        <button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button>
+        <div class="who"><span class="avatar s av1"><svg class="ic"><use href="#i-groupe"/></svg></span><div><p class="ttl">Famille</p><p class="sub">5 membres</p></div></div>
+        <button class="ic-btn"><svg class="ic"><use href="#i-appel"/></svg></button>
+        <button class="ic-btn"><svg class="ic"><use href="#i-options"/></svg></button>
+      </header>
+      <div class="chat">
+        <div class="daychip">Aujourd'hui</div>
+        <div class="msg recv"><p class="sender">Maman</p><p>Dimanche midi à la maison ?</p><span class="meta">12:03</span></div>
+        <div class="msg recv"><p class="sender">Lucas</p><p>Je serai là !</p><span class="meta">12:05</span></div>
+        <div class="msg sent"><p>Parfait, j'apporte le dessert</p><span class="meta">12:06<svg class="ic"><use href="#i-double-coche"/></svg></span></div>
+        <div class="msg recv"><p class="sender">Léa</p><p>Je peux venir avec Tom ?</p><span class="meta">12:08</span></div>
+        <div class="msg recv"><p class="sender">Maman</p><p>Avec plaisir !</p><span class="meta">12:09</span></div>
+      </div>
+      <div class="composer">
+        <button class="ic-btn"><svg class="ic"><use href="#i-piece-jointe"/></svg></button>
+        <div class="field"><span class="typed">Dimanche ça me</span></div>
+        <button class="send"><svg class="ic"><use href="#i-envoyer"/></svg></button>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>11 · Chat de groupe</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Infos du groupe</p></header>
+      <div class="rows">
+        <div class="hero">
+          <span class="avatar xl av1"><svg class="ic"><use href="#i-groupe"/></svg></span>
+          <p class="nm">Famille</p>
+          <p class="sb2">5 membres</p>
+        </div>
+        <div class="acts">
+          <div class="act"><span class="ab"><svg class="ic"><use href="#i-appel"/></svg></span><span>Appel</span></div>
+          <div class="act"><span class="ab"><svg class="ic"><use href="#i-recherche"/></svg></span><span>Rechercher</span></div>
+          <div class="act"><span class="ab"><svg class="ic"><use href="#i-partager"/></svg></span><span>Partager</span></div>
+        </div>
+        <p class="sec-h">Membres · 5</p>
+        <div class="row"><span class="avatar m">MM</span><div class="tx"><p class="nm">Marie Moreau</p><p class="pv">Administratrice</p></div><button class="ic-btn" style="width:32px;height:32px"><svg class="ic" style="width:18px;height:18px"><use href="#i-options"/></svg></button></div>
+        <div class="row"><span class="avatar m av3">JM</span><div class="tx"><p class="nm">Jean Moreau</p></div></div>
+        <div class="row"><span class="avatar m av4">LP</span><div class="tx"><p class="nm">Lucas Petit</p></div></div>
+        <div class="row"><span class="avatar m av3">LM</span><div class="tx"><p class="nm">Léa Moreau</p></div></div>
+        <div class="row"><span class="avatar m av1">AM</span><div class="tx"><p class="nm">Alex Moreau</p><p class="pv">vous</p></div></div>
+        <p class="sec-h">Groupe</p>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-image"/></svg></span><div class="tx"><p class="st">Médias et fichiers</p><p class="ss">24 éléments</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-fermer"/></svg></span><div class="tx"><p class="st">Quitter le groupe</p></div></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>12 · Infos du groupe</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Profil</p><div style="flex:1"></div><button class="ic-btn"><svg class="ic"><use href="#i-options"/></svg></button></header>
+      <div class="rows">
+        <div class="hero">
+          <span class="avatar xl">CL</span>
+          <p class="nm">Camille Laurent</p>
+          <p class="sb2">en ligne</p>
+        </div>
+        <div class="acts">
+          <div class="act"><span class="ab"><svg class="ic"><use href="#i-appel"/></svg></span><span>Appeler</span></div>
+          <div class="act"><span class="ab"><svg class="ic"><use href="#i-envoyer"/></svg></span><span>Écrire</span></div>
+          <div class="act"><span class="ab"><svg class="ic"><use href="#i-partager"/></svg></span><span>Partager</span></div>
+        </div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-appel"/></svg></span><div class="tx"><p class="st">Mobile</p><p class="ss">+33 6 98 07 65 43</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-notification"/></svg></span><div class="tx"><p class="st">Notifications</p></div><span class="sw on"><i></i></span></div>
+        <p class="sec-h">Médias partagés</p>
+      </div>
+      <div class="meds">
+        <div class="th"><svg viewBox="0 0 210 142"><use href="#land"/></svg></div>
+        <div class="th"><svg viewBox="0 0 210 142"><use href="#land"/></svg></div>
+        <div class="th"><svg viewBox="0 0 210 142"><use href="#land"/></svg></div>
+      </div>
+      <div class="rows" style="padding-top:0">
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-cadenas"/></svg></span><div class="tx"><p class="st">Bloquer le contact</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>13 · Profil d'un contact</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Mon profil</p></header>
+      <div class="rows">
+        <div class="hero">
+          <span class="avatar xl av1">AM</span>
+          <p class="nm">Alex Moreau</p>
+          <p class="sb2">alex.moreau@exemple.fr</p>
+          <a class="link">Modifier</a>
+        </div>
+        <p class="sec-h">Compte</p>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-profil"/></svg></span><div class="tx"><p class="st">Nom</p><p class="ss">Alex Moreau</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-appel"/></svg></span><div class="tx"><p class="st">Numéro</p><p class="ss">+33 6 12 34 56 78</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-contacts"/></svg></span><div class="tx"><p class="st">E-mail</p><p class="ss">alex.moreau@exemple.fr</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-horloge"/></svg></span><div class="tx"><p class="st">Abonné depuis</p><p class="ss">mars 2026</p></div></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>14 · Mon profil</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Paramètres</p></header>
+      <div class="rows">
+        <div class="row" style="padding:14px 10px">
+          <span class="avatar m av1">AM</span>
+          <div class="tx"><p class="nm">Alex Moreau</p><p class="pv">alex.moreau@exemple.fr</p></div>
+          <span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span>
+        </div>
+        <p class="sec-h">Général</p>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-profil"/></svg></span><div class="tx"><p class="st">Profil</p><p class="ss">Nom, numéro, e-mail</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-cadenas"/></svg></span><div class="tx"><p class="st">Confidentialité</p><p class="ss">Chiffrement, vu en ligne</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-notification"/></svg></span><div class="tx"><p class="st">Notifications</p><p class="ss">Messages, appels, aperçu</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-stockage"/></svg></span><div class="tx"><p class="st">Stockage et données</p><p class="ss">2,3 Go utilisés</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <p class="secure" style="justify-content:center;margin-top:auto;margin-bottom:10px">Hira 1.0</p>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>15 · Paramètres</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Confidentialité</p></header>
+      <div class="rows">
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-cadenas"/></svg></span><div class="tx"><p class="st">Chiffrement de bout en bout</p><p class="ss">Actif</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-horloge"/></svg></span><div class="tx"><p class="st">Vu et en ligne</p><p class="ss">Tous mes contacts</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-double-coche"/></svg></span><div class="tx"><p class="st">Confirmations de lecture</p></div><span class="sw on"><i></i></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-cadenas"/></svg></span><div class="tx"><p class="st">Verrouillage de l'écran</p><p class="ss">Code à 6 chiffres</p></div><span class="sw"><i></i></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-profil"/></svg></span><div class="tx"><p class="st">Contacts bloqués</p><p class="ss">Aucun</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>16 · Confidentialité</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Notifications</p></header>
+      <div class="rows">
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-discussions"/></svg></span><div class="tx"><p class="st">Messages</p></div><span class="sw on"><i></i></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-appel"/></svg></span><div class="tx"><p class="st">Appels</p></div><span class="sw on"><i></i></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-image"/></svg></span><div class="tx"><p class="st">Aperçu des messages</p></div><span class="sw"><i></i></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-notification"/></svg></span><div class="tx"><p class="st">Son</p><p class="ss">Par défaut</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-groupe"/></svg></span><div class="tx"><p class="st">Groupes</p></div><span class="sw on"><i></i></span></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>17 · Notifications</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Stockage et données</p></header>
+      <div class="rows">
+        <div class="store-bar"><i style="width:48%;background:#1F4FE0"></i><i style="width:39%;background:#7D95EA"></i><i style="width:10%;background:#B9CBF4"></i><i style="width:3%;background:#DCE5FB"></i></div>
+        <div class="store-cap"><span>2,3 Go utilisés</span><span>sur 8 Go</span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-image"/></svg></span><div class="tx"><p class="st">Photos</p><p class="ss">1,1 Go</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-camera"/></svg></span><div class="tx"><p class="st">Vidéos</p><p class="ss">0,9 Go</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-document"/></svg></span><div class="tx"><p class="st">Documents</p><p class="ss">0,28 Go</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-micro"/></svg></span><div class="tx"><p class="st">Messages vocaux</p><p class="ss">0,02 Go</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-piece-jointe"/></svg></span><div class="tx"><p class="st">Téléchargement automatique</p></div><span class="sw on"><i></i></span></div>
+        <div style="display:flex;justify-content:center;padding:16px 0 6px"><a class="link">Vider le cache · 128 Mo</a></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>18 · Stockage et données</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen dark">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <div class="viewer">
+        <div class="vtop">
+          <button class="ic-btn"><svg class="ic"><use href="#i-fermer"/></svg></button>
+          <p class="vname">IMG_2042.jpg</p>
+          <button class="ic-btn"><svg class="ic"><use href="#i-options"/></svg></button>
+        </div>
+        <div class="vbody">
+          <div class="ph2"><svg viewBox="0 0 210 142"><use href="#land"/></svg></div>
+          <div class="vplay"><svg class="ic"><use href="#i-lecture"/></svg></div>
+        </div>
+        <div class="vbot">
+          <p class="vcap">Lucas Petit · 16 décembre 2026</p>
+          <div class="vact">
+            <button class="ic-btn"><svg class="ic"><use href="#i-partager"/></svg></button>
+            <button class="ic-btn"><svg class="ic"><use href="#i-camera"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>19 · Visionneuse photo / vidéo</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Recherche</p></header>
+      <div class="search"><svg class="ic"><use href="#i-recherche"/></svg><span class="val">réu</span></div>
+      <div class="chips">
+        <span class="chip2 on">Tous</span><span class="chip2">Messages</span><span class="chip2">Contacts</span><span class="chip2">Fichiers</span>
+      </div>
+      <div class="rows">
+        <p class="sec-h">Messages · 2</p>
+        <div class="row"><span class="avatar m">CL</span><div class="tx"><p class="nm">Camille Laurent</p><p class="pv">La <mark>réu</mark>nion est repoussée à 15 h</p></div><span class="tm">18:42</span></div>
+        <div class="row"><span class="avatar m av3">LP</span><div class="tx"><p class="nm">Lucas Petit</p><p class="pv">La <mark>réu</mark>nion de projet avance bien</p></div><span class="tm">hier</span></div>
+        <p class="sec-h">Fichiers · 1</p>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-document"/></svg></span><div class="tx"><p class="st">Notes <mark>réu</mark>nion.pdf</p><p class="ss">1,2 Mo · PDF · Lucas Petit</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <p class="sec-h">Groupes · 1</p>
+        <div class="row"><span class="avatar m av1"><svg class="ic"><use href="#i-groupe"/></svg></span><div class="tx"><p class="nm">Famille</p><p class="pv">Dimanche : <mark>réu</mark>nion midi</p></div><span class="tm">12:30</span></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>20 · Recherche</figcaption>
+  </figure>
+
+  </div>
+</section>
+
+<section id="ecrans-sombre">
+  <h2>Écrans · mode sombre</h2>
+  <p class="sub-note">Mêmes écrans, thème sombre. La visionneuse photo / vidéo reste en interface média sombre dans les deux thèmes.</p>
+  <div class="rail">
+
+  <figure class="shot">
+    <div class="phone"><div class="screen dark splash">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <div class="sp-center">
+        <div class="tile3"><svg class="bird" viewBox="0 0 48 48"><use href="#bird-flap"/></svg></div>
+        <p class="sp-word">Hira</p>
+        <p class="sp-tag">Messagerie simple et sûre</p>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>21 · Splash · sombre</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen dark">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar" style="padding-left:12px"><p class="ttl" style="font-size:20px;font-weight:600">Hira</p><div style="flex:1"></div><button class="ic-btn"><svg class="ic"><use href="#i-recherche"/></svg></button><button class="ic-btn"><svg class="ic"><use href="#i-options"/></svg></button></header>
+      <div class="search"><svg class="ic"><use href="#i-recherche"/></svg><span>Rechercher</span></div>
+      <div class="rows">
+        <div class="row"><span class="avatar m">CL</span><div class="tx"><p class="nm">Camille Laurent</p><p class="pv">On se voit ce soir ?</p></div><span class="badge">2</span><span class="tm">18:42</span></div>
+        <div class="row"><span class="avatar m av1"><svg class="ic"><use href="#i-groupe"/></svg></span><div class="tx"><p class="nm">Famille</p><p class="pv">Maman : Dimanche midi à la maison ?</p></div><span class="tm">12:30</span></div>
+        <div class="row"><span class="avatar m av3">LP</span><div class="tx"><p class="nm">Lucas Petit</p><p class="pv">Le fichier est envoyé</p></div><svg class="ic" style="width:15px;height:15px;color:var(--t2)"><use href="#i-double-coche"/></svg><span class="tm">hier</span></div>
+        <div class="row"><span class="avatar m av4">NH</span><div class="tx"><p class="nm">Nadia Haddad</p><p class="pv">Merci beaucoup !</p></div><span class="tm">lundi</span></div>
+        <div class="row"><span class="avatar m">MD</span><div class="tx"><p class="nm">Marc Dupont</p><p class="pv">OK pour 14 h</p></div><span class="tm">lundi</span></div>
+        <div class="row"><span class="avatar m av3">SC</span><div class="tx"><p class="nm">Sofia Costa</p><p class="pv">Bonne idée</p></div><span class="tm">12/11</span></div>
+        <div class="row"><span class="avatar m av4">YB</span><div class="tx"><p class="nm">Yanis Ben Ali</p><p class="pv">À demain</p></div><span class="tm">12/11</span></div>
+      </div>
+      <button class="fab"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <nav class="tabbar">
+        <div class="tab on"><svg class="ic"><use href="#i-discussions"/></svg><span>Discussions</span></div>
+        <div class="tab"><svg class="ic"><use href="#i-contacts"/></svg><span>Contacts</span></div>
+        <div class="tab"><svg class="ic"><use href="#i-appel"/></svg><span>Appels</span></div>
+      </nav>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>22 · Discussions · sombre</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen dark">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar">
+        <button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button>
+        <div class="who"><span class="avatar s">CL</span><div><p class="ttl">Camille Laurent</p><p class="sub">en ligne</p></div></div>
+        <button class="ic-btn"><svg class="ic"><use href="#i-appel"/></svg></button>
+        <button class="ic-btn"><svg class="ic"><use href="#i-options"/></svg></button>
+      </header>
+      <div class="chat">
+        <div class="daychip">Aujourd'hui</div>
+        <div class="msg recv"><p>Salut Alex ! Tu vas bien ?</p><span class="meta">09:12</span></div>
+        <div class="msg sent"><p>Très bien, et toi ?</p><span class="meta">09:13<svg class="ic"><use href="#i-double-coche"/></svg></span></div>
+        <div class="msg recv"><p>On se voit ce soir ?</p><span class="meta">09:14</span></div>
+        <div class="msg sent"><p>Oui, vers 19 h au café ?</p><span class="meta">09:15<svg class="ic"><use href="#i-double-coche"/></svg></span></div>
+        <div class="msg recv"><p>Parfait !</p><span class="meta">09:16</span></div>
+        <div class="msg sent"><p>J'arrive un peu avant.</p><span class="meta">09:16<svg class="ic"><use href="#i-double-coche"/></svg></span></div>
+      </div>
+      <div class="composer">
+        <button class="ic-btn"><svg class="ic"><use href="#i-piece-jointe"/></svg></button>
+        <div class="field"><span>Message</span></div>
+        <button class="ic-btn"><svg class="ic"><use href="#i-micro"/></svg></button>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>23 · Chat privé · sombre</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen dark">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar">
+        <button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button>
+        <div class="who"><span class="avatar s av3">LP</span><div><p class="ttl">Lucas Petit</p><p class="sub">vu à 11 h 12</p></div></div>
+        <button class="ic-btn"><svg class="ic"><use href="#i-appel"/></svg></button>
+        <button class="ic-btn"><svg class="ic"><use href="#i-options"/></svg></button>
+      </header>
+      <div class="chat">
+        <div class="daychip">Aujourd'hui</div>
+        <div class="msg recv imgmsg"><div class="ph"><svg viewBox="0 0 210 142"><use href="#land"/></svg></div><span class="meta">11:02</span></div>
+        <div class="msg recv docmsg">
+          <span class="dic"><svg class="ic"><use href="#i-document"/></svg></span>
+          <div class="tx"><p class="nm">Rapport.pdf</p><p class="dsz">1,2 Mo · PDF</p></div>
+          <span class="meta">11:03</span>
+        </div>
+        <div class="msg sent voice">
+          <button class="play"><svg class="ic"><use href="#i-lecture"/></svg></button>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="dur">0:34</span>
+          <span class="meta"><svg class="ic"><use href="#i-double-coche"/></svg></span>
+        </div>
+        <div class="msg recv voice">
+          <button class="play"><svg class="ic"><use href="#i-lecture"/></svg></button>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="dur">0:12</span>
+        </div>
+        <div class="msg sent"><p>Bien reçu, merci !</p><span class="meta">11:13<svg class="ic"><use href="#i-double-coche"/></svg></span></div>
+      </div>
+      <div class="composer">
+        <button class="ic-btn"><svg class="ic"><use href="#i-camera"/></svg></button>
+        <div class="field"><span>Message</span></div>
+        <button class="send"><svg class="ic"><use href="#i-envoyer"/></svg></button>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>24 · Vocal, image, document · sombre</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen dark">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar">
+        <button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button>
+        <div class="who"><span class="avatar s av1"><svg class="ic"><use href="#i-groupe"/></svg></span><div><p class="ttl">Famille</p><p class="sub">5 membres</p></div></div>
+        <button class="ic-btn"><svg class="ic"><use href="#i-appel"/></svg></button>
+        <button class="ic-btn"><svg class="ic"><use href="#i-options"/></svg></button>
+      </header>
+      <div class="chat">
+        <div class="daychip">Aujourd'hui</div>
+        <div class="msg recv"><p class="sender">Maman</p><p>Dimanche midi à la maison ?</p><span class="meta">12:03</span></div>
+        <div class="msg recv"><p class="sender">Lucas</p><p>Je serai là !</p><span class="meta">12:05</span></div>
+        <div class="msg sent"><p>Parfait, j'apporte le dessert</p><span class="meta">12:06<svg class="ic"><use href="#i-double-coche"/></svg></span></div>
+        <div class="msg recv"><p class="sender">Léa</p><p>Je peux venir avec Tom ?</p><span class="meta">12:08</span></div>
+        <div class="msg recv"><p class="sender">Maman</p><p>Avec plaisir !</p><span class="meta">12:09</span></div>
+      </div>
+      <div class="composer">
+        <button class="ic-btn"><svg class="ic"><use href="#i-piece-jointe"/></svg></button>
+        <div class="field"><span class="typed">Dimanche ça me</span></div>
+        <button class="send"><svg class="ic"><use href="#i-envoyer"/></svg></button>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>25 · Chat de groupe · sombre</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen dark">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Paramètres</p></header>
+      <div class="rows">
+        <div class="row" style="padding:14px 10px">
+          <span class="avatar m av1">AM</span>
+          <div class="tx"><p class="nm">Alex Moreau</p><p class="pv">alex.moreau@exemple.fr</p></div>
+          <span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span>
+        </div>
+        <p class="sec-h">Général</p>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-profil"/></svg></span><div class="tx"><p class="st">Profil</p><p class="ss">Nom, numéro, e-mail</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-cadenas"/></svg></span><div class="tx"><p class="st">Confidentialité</p><p class="ss">Chiffrement, vu en ligne</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-notification"/></svg></span><div class="tx"><p class="st">Notifications</p><p class="ss">Messages, appels, aperçu</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-stockage"/></svg></span><div class="tx"><p class="st">Stockage et données</p><p class="ss">2,3 Go utilisés</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <p class="secure" style="justify-content:center;margin-top:auto;margin-bottom:10px">Hira 1.0</p>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>26 · Paramètres · sombre</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen dark">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Confidentialité</p></header>
+      <div class="rows">
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-cadenas"/></svg></span><div class="tx"><p class="st">Chiffrement de bout en bout</p><p class="ss">Actif</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-horloge"/></svg></span><div class="tx"><p class="st">Vu et en ligne</p><p class="ss">Tous mes contacts</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-double-coche"/></svg></span><div class="tx"><p class="st">Confirmations de lecture</p></div><span class="sw on"><i></i></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-cadenas"/></svg></span><div class="tx"><p class="st">Verrouillage de l'écran</p><p class="ss">Code à 6 chiffres</p></div><span class="sw"><i></i></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-profil"/></svg></span><div class="tx"><p class="st">Contacts bloqués</p><p class="ss">Aucun</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>27 · Confidentialité · sombre</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="phone"><div class="screen dark">
+      <div class="sb"><span>9:41</span><div class="sb-r"><svg><use href="#signal"/></svg><svg><use href="#wifi"/></svg><svg><use href="#battery"/></svg></div><i class="cam-dot"></i></div>
+      <header class="appbar"><button class="ic-btn"><svg class="ic"><use href="#i-retour"/></svg></button><p class="ttl">Notifications</p></header>
+      <div class="rows">
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-discussions"/></svg></span><div class="tx"><p class="st">Messages</p></div><span class="sw on"><i></i></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-appel"/></svg></span><div class="tx"><p class="st">Appels</p></div><span class="sw on"><i></i></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-image"/></svg></span><div class="tx"><p class="st">Aperçu des messages</p></div><span class="sw"><i></i></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-notification"/></svg></span><div class="tx"><p class="st">Son</p><p class="ss">Par défaut</p></div><span class="chev"><svg class="ic"><use href="#i-chevron"/></svg></span></div>
+        <div class="srow"><span class="sic"><svg class="ic"><use href="#i-groupe"/></svg></span><div class="tx"><p class="st">Groupes</p></div><span class="sw on"><i></i></span></div>
+      </div>
+      <div class="gest"><i></i></div>
+    </div></div>
+    <figcaption>28 · Notifications · sombre</figcaption>
+  </figure>
+
+  </div>
+</section>
+</div>
+</body>
+</html>
